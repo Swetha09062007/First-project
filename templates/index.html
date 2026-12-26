@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>📚 Library Management System</h1>
+<form method="get">
+    <input type="text" name="search" placeholder="Search books..." value="{{ search }}">
+    <select name="genre">
+        <option value="all" {% if genre == 'all' %}selected{% endif %}>All Genres</option>
+        <option value="MBA" {% if genre == 'MBA' %}selected{% endif %}>MBA</option>
+        <option value="Computer Science" {% if genre == 'Computer Science' %}selected{% endif %}>Computer Science</option>
+        <option value="Science" {% if genre == 'Science' %}selected{% endif %}>Science</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+<table>
+<tr>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Genre</th>
+    <th>Location</th>
+    <th>Status</th>
+    <th>Borrower</th>
+    <th>Action</th>
+</tr>
+
+{% for book in books %}
+<tr>
+    <td>{{ book.title }}</td>
+    <td>{{ book.author }}</td>
+    <td>{{ book.genre }}</td>
+    <td>{{ book.location }}</td>
+    <td>{{ book.status }}</td>
+    <td>{{ book.borrower }}</td>
+    <td>
+        {% if book.status == 'Available' %}
+            <form method="post" action="/borrow_book/{{ loop.index0 }}" style="display:inline;">
+                <input name="borrower" placeholder="Borrower name" required>
+                <button type="submit">Borrow</button>
+            </form>
+        {% else %}
+            <a href="/return_book/{{ loop.index0 }}">Return</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Add Book</h2>
+<form method="post" action="/add">
+    <input name="title" placeholder="Title">
+    <input name="author" placeholder="Author">
+    <input name="genre" placeholder="Genre">
+    <input name="location" placeholder="Location">
+    <button type="submit">Add</button>
+</form>
+
+</body>
+</html>
